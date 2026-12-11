@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:models="clr-namespace:VolsControl.Models"
+ x:Class="VolsControl.Pages.DefectsPage" Title="Дефекты">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+        <VerticalStackLayout Spacing="8">
+            <Label Text="Журнал дефектов" Style="{StaticResource Heading}" />
+            <Label x:Name="CountLabel" Style="{StaticResource MutedText}" />
+        </VerticalStackLayout>
+        <CollectionView x:Name="DefectsList" Grid.Row="1" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Дефектов пока нет. Добавьте первую запись." HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Defect">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                        <VerticalStackLayout Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                <Label Text="{Binding Number}" Style="{StaticResource MutedText}" />
+                                <Label Grid.Column="1" Text="{Binding Priority}" TextColor="{Binding PriorityColor}" FontSize="13" FontAttributes="Bold" />
+                            </Grid>
+                            <Label Text="{Binding Type}" Style="{StaticResource Subheading}" />
+                            <Label Text="{Binding Section}" />
+                            <Label Text="{Binding Location}" FontAttributes="Bold" FontSize="14" />
+                            <Label Text="{Binding Description}" FontSize="14" />
+                            <Label Text="{Binding DateText}" Style="{StaticResource MutedText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Grid.Row="2" Text="+  Зарегистрировать дефект" Clicked="OnNewClicked" />
+    </Grid>
+</ContentPage>

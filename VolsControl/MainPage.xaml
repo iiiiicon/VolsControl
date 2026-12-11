@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:models="clr-namespace:VolsControl.Models"
+ x:Class="VolsControl.MainPage" Title="ВОЛС Контроль">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,22" Spacing="16">
+            <Border BackgroundColor="#123B58" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="ВОЛС / ТЕХНИЧЕСКОЕ ОБСЛУЖИВАНИЕ" TextColor="#A7E4DE" FontSize="11" FontAttributes="Bold" />
+                    <Label Text="Рабочий день бригады" FontSize="27" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Бригада № 1 · демонстрационный режим" TextColor="#D0E3EE" FontSize="13" />
+                    <Label x:Name="TodayLabel" TextColor="White" FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Состояние работ" Style="{StaticResource Subheading}" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4"><Label Text="Запланировано" Style="{StaticResource MutedText}"/><Label x:Name="PlannedLabel" FontSize="30" FontAttributes="Bold"/></VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4"><Label Text="В работе" Style="{StaticResource MutedText}"/><Label x:Name="ProgressLabel" FontSize="30" TextColor="#A35413" FontAttributes="Bold"/></VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4"><Label Text="Выполнено" Style="{StaticResource MutedText}"/><Label x:Name="CompletedLabel" FontSize="30" TextColor="#176B54" FontAttributes="Bold"/></VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4"><Label Text="Дефекты" Style="{StaticResource MutedText}"/><Label x:Name="DefectsLabel" FontSize="30" FontAttributes="Bold"/></VerticalStackLayout>
+                </Border>
+            </Grid>
+            <Label Text="Быстрые действия" Style="{StaticResource Subheading}" />
+            <Button Text="Открыть список работ" Clicked="OnWorksClicked" />
+            <Button Text="Журнал дефектов" Clicked="OnDefectsClicked" Style="{StaticResource SecondaryButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

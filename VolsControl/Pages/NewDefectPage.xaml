@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:models="clr-namespace:VolsControl.Models"
+ x:Class="VolsControl.Pages.NewDefectPage" Title="Новый дефект">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Регистрация дефекта" Style="{StaticResource Heading}" />
+            <Label Text="Укажите место и характер обнаруженного дефекта. Все поля обязательны." Style="{StaticResource MutedText}" />
+            <Label Text="Участок *" FontAttributes="Bold" /><Picker x:Name="SectionPicker" Title="Выберите участок" />
+            <Label Text="Место *" FontAttributes="Bold" /><Entry x:Name="LocationEntry" Placeholder="Например, опора 27" MaxLength="80" />
+            <Label Text="Вид дефекта *" FontAttributes="Bold" /><Picker x:Name="TypePicker" Title="Выберите вид дефекта" />
+            <Label Text="Приоритет *" FontAttributes="Bold" /><Picker x:Name="PriorityPicker" Title="Выберите приоритет" />
+            <Label Text="Описание *" FontAttributes="Bold" /><Editor x:Name="DescriptionEditor" Placeholder="Что обнаружено?" AutoSize="TextChanges" MinimumHeightRequest="100" MaxLength="500" />
+            <Label x:Name="ErrorLabel" IsVisible="False" TextColor="#B42318" FontAttributes="Bold" />
+            <Button x:Name="SaveButton" Text="Сохранить дефект" Clicked="OnSaveClicked" />
+            <Button Text="Отмена" Style="{StaticResource SecondaryButton}" Clicked="OnCancelClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

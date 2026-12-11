@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:models="clr-namespace:VolsControl.Models"
+ x:Class="VolsControl.Pages.WorkDetailsPage" Title="Карточка работы">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label x:Name="NumberLabel" Style="{StaticResource MutedText}" />
+            <Label x:Name="TitleLabel" Style="{StaticResource Heading}" />
+            <Label x:Name="StatusLabel" FontAttributes="Bold" FontSize="16" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Участок" Style="{StaticResource MutedText}" /><Label x:Name="SectionLabel" FontAttributes="Bold" />
+                    <Label Text="Место выполнения" Style="{StaticResource MutedText}" /><Label x:Name="LocationLabel" />
+                    <Label Text="Срок" Style="{StaticResource MutedText}" /><Label x:Name="DueLabel" />
+                    <Label Text="Исполнитель" Style="{StaticResource MutedText}" /><Label Text="Бригада № 1" />
+                    <BoxView HeightRequest="1" Color="{StaticResource Line}" />
+                    <Label Text="Описание работы" Style="{StaticResource Subheading}" /><Label x:Name="DescriptionLabel" />
+                </VerticalStackLayout>
+            </Border>
+            <Button x:Name="ActionButton" Clicked="OnChangeStatus" />
+            <Label x:Name="DoneLabel" Text="Работа выполнена. Данные обновлены в списке заданий." TextColor="#176B54" IsVisible="False" />
+            <Button Text="Вернуться к списку" Style="{StaticResource SecondaryButton}" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

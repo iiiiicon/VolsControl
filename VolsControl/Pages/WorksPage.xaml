@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:models="clr-namespace:VolsControl.Models"
+ x:Class="VolsControl.Pages.WorksPage" Title="Работы">
+    <Grid RowDefinitions="Auto,*" Padding="16,16,16,0" RowSpacing="12">
+        <VerticalStackLayout Spacing="8">
+            <Label Text="Задания бригады" Style="{StaticResource Heading}" />
+            <Entry x:Name="SearchEntry" Placeholder="Поиск по номеру, названию или участку" TextChanged="OnSearchChanged" ClearButtonVisibility="WhileEditing" />
+            <Picker x:Name="StatusPicker" Title="Статус" SelectedIndexChanged="OnStatusChanged" />
+            <Label x:Name="CountLabel" Style="{StaticResource MutedText}" />
+        </VerticalStackLayout>
+        <CollectionView x:Name="WorksList" Grid.Row="1" SelectionMode="Single" SelectionChanged="OnWorkSelected">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="20,40" Spacing="8">
+                    <Label Text="Работы не найдены" Style="{StaticResource Subheading}" HorizontalTextAlignment="Center" />
+                    <Label Text="Измените запрос или выберите другой статус." HorizontalTextAlignment="Center" Style="{StaticResource MutedText}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:WorkOrder">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                        <VerticalStackLayout Spacing="7">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Label Text="{Binding Number}" Style="{StaticResource MutedText}" />
+                                <Label Grid.Column="1" Text="{Binding StatusText}" TextColor="{Binding StatusColor}" FontAttributes="Bold" FontSize="13" />
+                            </Grid>
+                            <Label Text="{Binding Title}" Style="{StaticResource Subheading}" />
+                            <Label Text="{Binding Section}" />
+                            <Label Text="{Binding Location}" Style="{StaticResource MutedText}" />
+                            <Label Text="{Binding DueText}" Style="{StaticResource MutedText}" />
+                            <Label Text="Открыть карточку ›" TextColor="{StaticResource Primary}" FontAttributes="Bold" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
